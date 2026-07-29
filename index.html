@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="9D Studios builds useful little tools for the way you work.">
+  <meta name="theme-color" content="#071326">
+  <title>9D Studios — Useful tools, beautifully built.</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --ink: #eef5ff;
+      --muted: #9aaac4;
+      --deep: #071326;
+      --panel: rgba(13, 31, 59, .72);
+      --line: rgba(174, 208, 255, .15);
+      --cyan: #27d9f5;
+      --blue: #328bff;
+      --violet: #7857ff;
+      --pink: #fa4a9c;
+      --lime: #c4fb60;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--deep);
+      font-family: Manrope, Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .page-glow, .grain { position: fixed; pointer-events: none; inset: 0; z-index: -1; }
+    .page-glow {
+      background:
+        radial-gradient(circle at 8% 8%, rgba(49, 133, 255, .20), transparent 25rem),
+        radial-gradient(circle at 92% 13%, rgba(122, 75, 255, .18), transparent 25rem),
+        radial-gradient(circle at 56% 70%, rgba(18, 205, 238, .08), transparent 30rem);
+    }
+    .grain { opacity: .12; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E"); }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: auto; }
+
+    .topbar { padding: 20px 0; position: relative; z-index: 5; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.06em; font-size: 1.1rem; }
+    .brand-mark { width: 33px; height: 33px; object-fit: cover; border-radius: 9px; mix-blend-mode: screen; }
+    .nav-links { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: .83rem; font-weight: 700; }
+    .nav-links a:hover { color: white; }
+    .nav-links .nav-cta { color: #061225; background: var(--lime); border-radius: 999px; padding: 10px 15px; }
+    .nav-toggle { display: none; border: 0; color: white; background: transparent; padding: 8px; font-size: 1.35rem; cursor: pointer; }
+
+    .hero { position: relative; padding: 84px 0 98px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: rgba(12, 32, 62, .54); color: #c0d4f5; font: 500 .69rem/1 "DM Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+    .eyebrow i { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+    h1 { max-width: 850px; margin: 19px auto 19px; font-size: clamp(3rem, 7.2vw, 6.7rem); line-height: .96; letter-spacing: -.082em; }
+    h1 .shine { background: linear-gradient(100deg, #fff 20%, #8ddfff 48%, #b29cff 72%, #fff 96%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 590px; margin: 0 auto; color: #b4c3dc; font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.7; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 29px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 47px; padding: 0 18px; border: 1px solid transparent; border-radius: 999px; font-size: .85rem; font-weight: 800; transition: transform .22s ease, background .22s ease, border-color .22s ease; }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { color: #061225; background: linear-gradient(135deg, #8af2ff, #a2a0ff); box-shadow: 0 12px 28px rgba(65, 157, 255, .23); }
+    .button-secondary { color: #dae6fa; background: rgba(15, 37, 71, .55); border-color: var(--line); }
+    .button .arrow { font-size: 1.05em; }
+    .orbit { position: absolute; left: 50%; top: 66%; width: min(93vw, 1070px); height: 240px; transform: translateX(-50%); border: 1px solid rgba(108, 182, 255, .12); border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; z-index: -1; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border-radius: 50%; }
+    .orbit::before { width: 11px; height: 11px; top: 22px; left: 10%; background: var(--cyan); box-shadow: 0 0 24px 7px rgba(36, 219, 245, .35); }
+    .orbit::after { width: 8px; height: 8px; right: 14%; top: 55px; background: var(--pink); box-shadow: 0 0 20px 7px rgba(250, 74, 156, .35); }
+
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 23px; }
+    .section-kicker { color: var(--cyan); font: 500 .7rem/1 "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+    h2 { margin: 9px 0 0; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1; letter-spacing: -.06em; }
+    .section-note { max-width: 285px; margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.6; text-align: right; }
+
+    .products { padding: 20px 0 105px; }
+    .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .product-card { min-width: 0; min-height: 538px; position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; padding: 25px; border: 1px solid var(--line); border-radius: 27px; background: linear-gradient(145deg, rgba(21, 48, 91, .75), rgba(8, 22, 45, .88)); box-shadow: var(--shadow); transition: border-color .25s ease, transform .25s ease; }
+    .product-card:hover { transform: translateY(-5px); border-color: rgba(139, 208, 255, .33); }
+    .product-card::after { content: ""; position: absolute; z-index: -1; width: 260px; height: 260px; border-radius: 50%; filter: blur(18px); opacity: .22; top: -100px; right: -80px; background: var(--card-glow); }
+    .column { --card-glow: #258dff; }
+    .md2pdf { --card-glow: #00c8bb; }
+    .diskdupe { --card-glow: #695eff; }
+    .airswitch { --card-glow: #ef4e9e; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .product-ident { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .product-logo { width: 53px; height: 53px; flex: 0 0 auto; object-fit: contain; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+    .airswitch-logo { display: grid; place-items: center; overflow: hidden; background: linear-gradient(135deg, #fe6eae, #8a61ff); }
+    .product-name { margin: 0; font-size: 1.28rem; letter-spacing: -.05em; }
+    .product-kind { margin: 3px 0 0; color: #a9bce0; font: 400 .66rem/1.3 "DM Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
+    .number { color: rgba(216, 233, 255, .38); font: 500 .68rem/1 "DM Mono", monospace; }
+    .product-copy { max-width: 370px; min-height: 64px; margin: 15px 0 20px; color: #b4c3da; font-size: .86rem; line-height: 1.57; }
+    .screen { min-width: 0; flex: 1; position: relative; min-height: 235px; overflow: hidden; border: 1px solid rgba(208, 234, 255, .18); border-radius: 18px; background: #071222; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 17px 32px rgba(0,0,0,.20); }
+    .window-bar { height: 30px; display: flex; align-items: center; gap: 5px; padding: 0 11px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.04); }
+    .window-bar b { width: 6px; height: 6px; border-radius: 50%; background: #f56f71; } .window-bar b:nth-child(2) { background: #f4c654; } .window-bar b:nth-child(3) { background: #59cf83; }
+    .card-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 20px; }
+    .card-actions .button { min-height: 39px; padding: 0 13px; font-size: .72rem; }
+    .repo-link { color: #a7bad9; font-size: .73rem; font-weight: 700; }
+    .repo-link:hover { color: white; }
+
+    .deck-screen { background: #0b1725; padding-bottom: 10px; }
+    .deck-controls { display: flex; gap: 6px; padding: 9px 10px 7px; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .deck-controls span { height: 9px; flex: 1; border-radius: 4px; background: #1c3651; }
+    .deck-controls span:first-child { background: #247ea9; }
+    .deck-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 8px; height: calc(100% - 65px); }
+    .feed-col { min-width: 0; padding: 6px; border-radius: 6px; background: #132235; }
+    .feed-title { width: 65%; height: 5px; border-radius: 5px; background: #48d9e9; margin: 1px 0 7px; opacity: .9; }
+    .post { margin: 5px 0; padding: 5px; border-radius: 4px; background: #1c3047; }
+    .post::before, .post::after { content: ""; display: block; height: 3px; border-radius: 2px; background: #49627e; }
+    .post::after { width: 72%; margin-top: 3px; }
+    .post.hot::before { background: #a5e8f4; width: 84%; }
+
+    .pdf-screen { background: linear-gradient(135deg, #05283b, #0a1830); }
+    .pdf-layout { display: grid; grid-template-columns: 46% 54%; height: calc(100% - 30px); }
+    .editor { padding: 13px 12px; background: #10263b; color: #9db5c4; font: .56rem/1.75 "DM Mono", monospace; }
+    .editor .line-blue { color: #65d8e6; } .editor .line-white { color: #dae6e9; } .editor .line-pink { color: #ff93c2; }
+    .paper-zone { display: grid; place-items: center; padding: 12px; background: linear-gradient(135deg, #0b7283, #08746e); }
+    .paper { width: 66%; height: 88%; padding: 12px 10px; background: #f2f6f8; box-shadow: 0 7px 16px rgba(0,0,0,.25); }
+    .paper b, .paper i { display: block; height: 4px; margin-bottom: 6px; background: #1c5668; } .paper b { width: 58%; height: 6px; } .paper i { width: 87%; background: #91a7af; } .paper i:nth-of-type(2) { width: 70%; } .paper i:nth-of-type(4) { width: 55%; }
+    .paper-mark { margin-top: 14px; padding: 4px 7px; display: inline-block; border-radius: 5px; color: white; background: #d31b6a; font: 700 .45rem "DM Mono", monospace; }
+
+    .disk-screen { background: radial-gradient(circle at 80% 0%, #2543a4, #091532 62%); }
+    .disk-dashboard { display: grid; grid-template-columns: .9fr 1.5fr; gap: 10px; padding: 12px; height: calc(100% - 30px); }
+    .drive-list { padding: 8px; border-radius: 7px; background: rgba(3,12,33,.46); }
+    .drive { display: flex; gap: 6px; align-items: center; margin: 7px 0; color: #b4caee; font: .48rem "DM Mono", monospace; } .drive::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #55d9fa; box-shadow: 0 0 8px #55d9fa; } .drive:nth-child(3)::before { background: #9e83ff; box-shadow: 0 0 8px #9e83ff; }
+    .drive-detail { display: flex; flex-direction: column; gap: 8px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .stat { padding: 7px 5px; border-radius: 5px; background: rgba(64,119,223,.22); color: #77dced; font: 700 .5rem "DM Mono", monospace; } .stat small { display: block; margin-top: 4px; color: #8a9ebc; font-weight: 400; font-size: .42rem; }
+    .storage-ring { width: 75px; height: 75px; margin: 3px auto; border: 11px solid rgba(205,238,255,.12); border-top-color: #42e1fa; border-right-color: #7857ff; border-radius: 50%; transform: rotate(30deg); }
+    .health-line { height: 33px; position: relative; overflow: hidden; border-radius: 5px; background: rgba(3,13,34,.52); } .health-line svg { width: 100%; height: 100%; } .health-line polyline { fill: none; stroke: #62e2f6; stroke-width: 2; }
+
+    .air-screen { background: radial-gradient(circle at 68% 35%, rgba(255,126,184,.35), transparent 35%), linear-gradient(135deg, #28173b, #101a3d); }
+    .macbar { display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 10px; color: #d9d7e7; background: rgba(255,255,255,.08); font: 500 .52rem "DM Mono", monospace; }
+    .audio-popover { width: 70%; margin: 22px auto 0; padding: 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 13px; background: rgba(23, 25, 54, .82); box-shadow: 0 14px 27px rgba(0,0,0,.25); }
+    .audio-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; font-size: .6rem; color: #f4edff; }
+    .toggle { width: 23px; height: 13px; padding: 2px; border-radius: 12px; background: #f360a8; } .toggle::after { content: ""; display: block; width: 9px; height: 9px; margin-left: auto; border-radius: 50%; background: white; }
+    .audio-device { display: flex; align-items: center; gap: 8px; padding: 8px; margin-top: 5px; border-radius: 7px; color: #b5b8cc; font: .53rem "DM Mono", monospace; } .audio-device.active { color: white; background: rgba(162, 117, 255, .28); } .audio-device span { width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; } .audio-device.active span { border: 2px solid #ff8ac2; }
+    .sound-wave { display: flex; justify-content: center; align-items: center; gap: 4px; height: 43px; margin: 10px 0 -1px; } .sound-wave b { width: 3px; border-radius: 5px; background: #ed75bb; animation: wave 1.05s ease-in-out infinite alternate; } .sound-wave b:nth-child(1), .sound-wave b:nth-child(5) { height: 9px; } .sound-wave b:nth-child(2), .sound-wave b:nth-child(4) { height: 22px; animation-delay: .25s; } .sound-wave b:nth-child(3) { height: 32px; animation-delay: .45s; }
+    @keyframes wave { to { transform: scaleY(.48); opacity: .55; } }
+
+    .studio-strip { margin-bottom: 70px; padding: 30px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 25px; border: 1px solid var(--line); border-radius: 25px; background: linear-gradient(100deg, rgba(20,45,85,.72), rgba(25,17,59,.72)); }
+    .studio-strip img { width: 70px; height: 70px; border-radius: 20px; object-fit: cover; mix-blend-mode: screen; }
+    .studio-strip h3 { margin: 0; font-size: 1.17rem; letter-spacing: -.04em; } .studio-strip p { margin: 5px 0 0; color: #aebdd5; font-size: .82rem; line-height: 1.6; }
+    footer { padding: 23px 0 35px; border-top: 1px solid var(--line); color: #8699b9; font: .67rem "DM Mono", monospace; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .tiny-link:hover { color: white; }
+
+    @media (max-width: 740px) {
+      .topbar { padding-top: 13px; }
+      .nav-toggle { display: block; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 53px; flex-direction: column; align-items: stretch; padding: 15px; border: 1px solid var(--line); border-radius: 16px; background: #0b1c37; box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; } .nav-links .nav-cta { text-align: center; }
+      .hero { padding: 64px 0 72px; text-align: left; } .hero h1, .hero p { margin-left: 0; } .hero-actions { justify-content: flex-start; } .orbit { top: 56%; }
+      .section-head { display: block; } .section-note { margin-top: 14px; text-align: left; }
+      .product-grid { grid-template-columns: minmax(0, 1fr); min-width: 0; } .product-card { width: 100%; max-width: 100%; min-height: 510px; }
+      .studio-strip { grid-template-columns: auto 1fr; } .studio-strip .button { grid-column: 1 / -1; }
+    }
+    @media (max-width: 430px) { .wrap { width: min(100% - 28px, 1180px); } .product-card { padding: 18px; border-radius: 22px; } .screen { min-height: 220px; } .product-copy { min-height: auto; } .studio-strip { padding: 21px; gap: 16px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="page-glow"></div><div class="grain"></div>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="9D Studios home"><img class="brand-mark" src="9d.png" alt=""><span>9D Studios</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">☰</button>
+      <div class="nav-links" id="nav-links"><a href="#work">The work</a><a href="https://github.com/jethomas84" target="_blank" rel="noreferrer">GitHub ↗</a><a class="nav-cta" href="#work">Explore projects</a></div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="eyebrow"><i></i> Thoughtful software, from Phoenix</div>
+      <h1>Small tools.<br><span class="shine">Big flow.</span></h1>
+      <p>9D Studios designs practical software that clears friction from your day — whether you’re browsing, writing, managing storage, or switching sound.</p>
+      <div class="hero-actions"><a class="button button-primary" href="#work">Meet the products <span class="arrow">↓</span></a><a class="button button-secondary" href="https://github.com/jethomas84" target="_blank" rel="noreferrer">Browse the code ↗</a></div>
+      <div class="orbit" aria-hidden="true"></div>
+    </section>
+
+    <section class="products wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head"><div><span class="section-kicker">01 — Selected work</span><h2 id="work-title">Tools with a point of view.</h2></div><p class="section-note">Built for real workflows, with the personality turned up just enough.</p></div>
+      <div class="product-grid">
+        <article class="product-card column" data-tilt>
+          <div class="card-top"><div class="product-ident"><img class="product-logo" src="assets/columndeck.png" alt="ColumnDeck logo"><div><h3 class="product-name">ColumnDeck</h3><p class="product-kind">Browser extension</p></div></div><span class="number">01 / 04</span></div>
+          <p class="product-copy">Build a live, four-column dashboard from the pages you choose. Made to keep the feeds that matter in one focused view.</p>
+          <div class="screen deck-screen" aria-label="Illustration of the four-column ColumnDeck dashboard"><div class="window-bar"><b></b><b></b><b></b></div><div class="deck-controls"><span></span><span></span><span></span><span></span></div><div class="deck-columns"><div class="feed-col"><div class="feed-title"></div><div class="post hot"></div><div class="post"></div><div class="post"></div></div><div class="feed-col"><div class="feed-title"></div><div class="post"></div><div class="post hot"></div><div class="post"></div></div><div class="feed-col"><div class="feed-title"></div><div class="post"></div><div class="post"></div><div class="post hot"></div></div><div class="feed-col"><div class="feed-title"></div><div class="post hot"></div><div class="post"></div><div class="post"></div></div></div></div>
+          <div class="card-actions"><a class="button button-primary" href="https://addons.mozilla.org/en-US/firefox/addon/columndeck/" target="_blank" rel="noreferrer">Firefox add-on ↗</a><a class="button button-secondary" href="https://chromewebstore.google.com/detail/columndeck/ggingmemoiapdfbdmlngpbgjopfbfklm" target="_blank" rel="noreferrer">Chrome store ↗</a><a class="repo-link" href="https://github.com/jethomas84/ColumnDeck" target="_blank" rel="noreferrer">Source ↗</a></div>
+        </article>
+
+        <article class="product-card md2pdf" data-tilt>
+          <div class="card-top"><div class="product-ident"><img class="product-logo" src="assets/md2pdf.png" alt="MD2PDF logo"><div><h3 class="product-name">MD2PDF</h3><p class="product-kind">VS Code extension</p></div></div><span class="number">02 / 04</span></div>
+          <p class="product-copy">Turn Markdown into clean, local PDFs right where you write. Save your file, keep your momentum, ship the document.</p>
+          <div class="screen pdf-screen" aria-label="Illustration of a Markdown editor rendering a PDF"><div class="window-bar"><b></b><b></b><b></b></div><div class="pdf-layout"><div class="editor"><span class="line-blue"># Project notes</span><br><span class="line-white">A sharp, local</span><br><span class="line-white">document workflow.</span><br><br><span class="line-pink">## Ready to print</span><br><span class="line-white">- Browser-powered</span><br><span class="line-white">- Markdown native</span></div><div class="paper-zone"><div class="paper"><b></b><i></i><i></i><i></i><i></i><span class="paper-mark">EXPORT PDF</span></div></div></div></div>
+          <div class="card-actions"><a class="button button-primary" href="https://marketplace.visualstudio.com/items?itemName=9DStudios.md2pdf-local" target="_blank" rel="noreferrer">VS Code marketplace ↗</a><a class="repo-link" href="https://github.com/jethomas84/MD2PDF" target="_blank" rel="noreferrer">Source ↗</a></div>
+        </article>
+
+        <article class="product-card diskdupe" data-tilt>
+          <div class="card-top"><div class="product-ident"><img class="product-logo" src="assets/diskdupe.png" alt="DiskDupe logo"><div><h3 class="product-name">DiskDupe</h3><p class="product-kind">Windows 11 utility</p></div></div><span class="number">03 / 04</span></div>
+          <p class="product-copy">Inspect storage with confidence, then plan a guarded, space-aware Windows volume clone with the details in view.</p>
+          <div class="screen disk-screen" aria-label="Illustration of the DiskDupe storage dashboard"><div class="window-bar"><b></b><b></b><b></b></div><div class="disk-dashboard"><div class="drive-list"><div class="drive">System (C:)</div><div class="drive">Archive (D:)</div><div class="drive">Clone target</div></div><div class="drive-detail"><div class="stat-grid"><div class="stat">1.0 TB<small>capacity</small></div><div class="stat">62%<small>in use</small></div><div class="stat">GOOD<small>health</small></div></div><div class="storage-ring"></div><div class="health-line"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,23 11,18 21,21 35,8 43,14 54,10 66,15 78,5 89,10 100,4"></polyline></svg></div></div></div></div>
+          <div class="card-actions"><a class="button button-primary" href="https://github.com/jethomas84/diskdupe" target="_blank" rel="noreferrer">View on GitHub ↗</a><span class="repo-link">Microsoft Store — coming soon</span></div>
+        </article>
+
+        <article class="product-card airswitch" data-tilt>
+          <div class="card-top"><div class="product-ident"><div class="product-logo airswitch-logo" aria-label="AirSwitch logo"><svg viewBox="0 0 54 54" width="42" height="42" aria-hidden="true"><path d="M20 13v17.3a7.4 7.4 0 1 1-4-6.6V17l18-4v13.3a7.4 7.4 0 1 1-4-6.6V10.1L20 13Z" fill="none" stroke="white" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div><h3 class="product-name">AirSwitch</h3><p class="product-kind">macOS utility</p></div></div><span class="number">04 / 04</span></div>
+          <p class="product-copy">A tiny keyboard-first utility for jumping between audio inputs and outputs — especially handy when your AirPods have other ideas.</p>
+          <div class="screen air-screen" aria-label="Illustration of AirSwitch's macOS audio device picker"><div class="macbar"><span>● AirSwitch</span><span>⌥ ⇧ A</span></div><div class="audio-popover"><div class="audio-head"><span>Switch audio device</span><span class="toggle"></span></div><div class="audio-device active"><span></span>AirPods Pro</div><div class="audio-device"><span></span>MacBook Speakers</div><div class="audio-device"><span></span>Studio Display</div><div class="sound-wave"><b></b><b></b><b></b><b></b><b></b></div></div></div>
+          <div class="card-actions"><a class="button button-primary" href="https://github.com/jethomas84/AirSwitch" target="_blank" rel="noreferrer">View on GitHub ↗</a><span class="repo-link">Mac App Store — coming soon</span></div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="studio-strip wrap" aria-label="About 9D Studios"><img src="9d.png" alt="9D Studios logo"><div><h3>Built with care by 9D Studios.</h3><p>Independent software for people who like their setup to work a little smarter.</p></div><a class="button button-secondary" href="https://github.com/jethomas84" target="_blank" rel="noreferrer">Follow the build ↗</a></aside>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> 9D Studios</span><a class="tiny-link" href="#top">Back to top ↑</a></div></footer>
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open);
+      navToggle.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false'); navToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('[data-tilt]').forEach(card => {
+        card.addEventListener('pointermove', event => {
+          if (event.pointerType === 'touch') return;
+          const bounds = card.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - .5;
+          const y = (event.clientY - bounds.top) / bounds.height - .5;
+          card.style.transform = `perspective(850px) rotateX(${y * -2.4}deg) rotateY(${x * 2.8}deg) translateY(-5px)`;
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      });
+    }
+  </script>
+</body>
+</html>
