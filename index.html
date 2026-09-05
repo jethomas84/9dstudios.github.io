@@ -81,6 +81,27 @@
     .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .product-card { min-width: 0; min-height: 538px; position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; padding: 25px; border: 1px solid var(--line); border-radius: 27px; background: linear-gradient(145deg, rgba(21, 48, 91, .75), rgba(8, 22, 45, .88)); box-shadow: var(--shadow); transition: border-color .25s ease, transform .25s ease; }
     .product-card:hover { transform: translateY(-5px); border-color: rgba(139, 208, 255, .33); }
+
+    .consulting { padding: 18px 0 88px; }
+    .consulting-lead { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 25px; align-items: stretch; margin-bottom: 18px; }
+    .consulting-copy, .consulting-signal { border: 1px solid var(--line); border-radius: 25px; }
+    .consulting-copy { padding: clamp(24px, 4vw, 45px); background: linear-gradient(145deg, rgba(19, 50, 95, .74), rgba(8, 22, 45, .84)); }
+    .consulting-copy h2 { max-width: 620px; font-size: clamp(2.2rem, 4.5vw, 4.15rem); }
+    .consulting-copy p { max-width: 610px; margin: 19px 0 0; color: #b6c7e2; font-size: .98rem; line-height: 1.72; }
+    .consulting-copy .button { margin-top: 25px; }
+    .consulting-signal { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 280px; overflow: hidden; padding: 24px; background: linear-gradient(135deg, rgba(16, 35, 76, .92), rgba(10, 22, 51, .87)); }
+    .consulting-signal::before { content: ""; position: absolute; z-index: -1; width: 235px; height: 235px; right: -74px; bottom: -88px; border: 32px solid #1670ff; border-left-color: #18cbea; border-radius: 50%; opacity: .92; transform: rotate(-33deg); }
+    .consulting-signal::after { content: ""; position: absolute; z-index: -1; width: 125px; height: 125px; top: -54px; left: -42px; border-radius: 50%; background: rgba(18, 204, 235, .22); filter: blur(12px); }
+    .signal-label { color: #9fb6dc; font: 500 .66rem/1.45 "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .signal-number { max-width: 230px; margin: auto 0; color: #eff7ff; font-size: clamp(1.35rem, 2.2vw, 1.9rem); font-weight: 800; line-height: 1.08; letter-spacing: -.055em; }
+    .signal-line { display: flex; align-items: center; gap: 8px; color: #c9fb6d; font: 500 .65rem "DM Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
+    .signal-line i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .service-card { min-height: 219px; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: rgba(10, 28, 56, .70); transition: transform .25s ease, border-color .25s ease; }
+    .service-card:hover { transform: translateY(-4px); border-color: rgba(111, 206, 255, .35); }
+    .service-index { color: var(--cyan); font: 500 .65rem "DM Mono", monospace; letter-spacing: .08em; }
+    .service-card h3 { margin: 31px 0 9px; font-size: 1.1rem; letter-spacing: -.045em; }
+    .service-card p { margin: 0; color: #9fb1ce; font-size: .8rem; line-height: 1.65; }
     .product-card::after { content: ""; position: absolute; z-index: -1; width: 260px; height: 260px; border-radius: 50%; filter: blur(18px); opacity: .22; top: -100px; right: -80px; background: var(--card-glow); }
     .column { --card-glow: #258dff; }
     .md2pdf { --card-glow: #00c8bb; }
@@ -156,6 +177,7 @@
       .nav-links.open { display: flex; } .nav-links .nav-cta { text-align: center; }
       .hero { padding: 64px 0 72px; text-align: left; } .hero h1, .hero p { margin-left: 0; } .hero-actions { justify-content: flex-start; } .orbit { top: 56%; }
       .section-head { display: block; } .section-note { margin-top: 14px; text-align: left; }
+      .consulting-lead { grid-template-columns: 1fr; } .service-grid { grid-template-columns: 1fr; }
       .product-grid { grid-template-columns: minmax(0, 1fr); min-width: 0; } .product-card { width: 100%; max-width: 100%; min-height: 510px; }
       .studio-strip { grid-template-columns: auto 1fr; } .studio-strip .button { grid-column: 1 / -1; }
     }
@@ -169,21 +191,33 @@
     <nav class="wrap nav" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="9D Studios home"><img class="brand-mark" src="assets/9d-studios-logo-v2.png" alt=""><span>9D Studios</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">☰</button>
-      <div class="nav-links" id="nav-links"><a href="#work">The work</a><a href="https://github.com/jethomas84" target="_blank" rel="noreferrer">GitHub ↗</a><a class="nav-cta" href="#work">Explore projects</a></div>
+      <div class="nav-links" id="nav-links"><a href="#consulting">Consulting</a><a href="#work">The work</a><a href="https://github.com/jethomas84" target="_blank" rel="noreferrer">GitHub ↗</a><a class="nav-cta" href="mailto:jim@9dstudios.com?subject=9D%20Studios%20Consulting%20Inquiry">Start a project</a></div>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero wrap">
-      <div class="eyebrow"><i></i> Thoughtful software, from Phoenix</div>
+      <div class="eyebrow"><i></i> 9D Studios LLC · Software + AI consulting</div>
       <h1>Small tools.<br><span class="shine">Big flow.</span></h1>
       <p>9D Studios designs practical software that clears friction from your day — whether you’re browsing, writing, managing storage, or switching sound.</p>
-      <div class="hero-actions"><a class="button button-primary" href="#work">Meet the products <span class="arrow">↓</span></a><a class="button button-secondary" href="https://github.com/jethomas84" target="_blank" rel="noreferrer">Browse the code ↗</a></div>
+      <div class="hero-actions"><a class="button button-primary" href="mailto:jim@9dstudios.com?subject=9D%20Studios%20Consulting%20Inquiry">Start a project ↗</a><a class="button button-secondary" href="#work">Meet the products <span class="arrow">↓</span></a><a class="button button-secondary" href="https://github.com/jethomas84" target="_blank" rel="noreferrer">Browse the code ↗</a></div>
       <div class="orbit" aria-hidden="true"></div>
     </section>
 
+    <section class="consulting wrap" id="consulting" aria-labelledby="consulting-title">
+      <div class="consulting-lead">
+        <div class="consulting-copy"><span class="section-kicker">01 — Consulting</span><h2 id="consulting-title">The right technical move, made real.</h2><p>9D Studios LLC helps teams turn ambitious software and AI ideas into useful systems. Bring the opportunity, the knotty workflow, or the product question — we’ll bring practical strategy and hands-on delivery.</p><a class="button button-primary" href="mailto:jim@9dstudios.com?subject=9D%20Studios%20Consulting%20Inquiry">Start a project ↗</a></div>
+        <div class="consulting-signal" aria-label="9D Studios consulting availability"><span class="signal-label">9D Studios LLC</span><strong class="signal-number">Software + AI, with a practical point of view.</strong><span class="signal-line"><i></i> Open for the right work</span></div>
+      </div>
+      <div class="service-grid">
+        <article class="service-card"><span class="service-index">01 / 03</span><h3>AI strategy</h3><p>Find high-leverage uses for AI, define a safe path to value, and make new workflows stick.</p></article>
+        <article class="service-card"><span class="service-index">02 / 03</span><h3>Product engineering</h3><p>Shape, build, and improve software that earns its place in your team’s real day-to-day work.</p></article>
+        <article class="service-card"><span class="service-index">03 / 03</span><h3>Technical direction</h3><p>Turn unclear product or systems decisions into an actionable plan your team can confidently execute.</p></article>
+      </div>
+    </section>
+
     <section class="products wrap" id="work" aria-labelledby="work-title">
-      <div class="section-head"><div><span class="section-kicker">01 — Selected work</span><h2 id="work-title">Tools with a point of view.</h2></div><p class="section-note">Built for real workflows, with the personality turned up just enough.</p></div>
+      <div class="section-head"><div><span class="section-kicker">02 — Selected work</span><h2 id="work-title">Tools with a point of view.</h2></div><p class="section-note">Built for real workflows, with the personality turned up just enough.</p></div>
       <div class="product-grid">
         <article class="product-card column" data-tilt>
           <div class="card-top"><div class="product-ident"><img class="product-logo" src="assets/columndeck.png" alt="ColumnDeck logo"><div><h3 class="product-name">ColumnDeck</h3><p class="product-kind">Browser extension</p></div></div><span class="number">01 / 04</span></div>
@@ -218,7 +252,7 @@
     <aside class="studio-strip wrap" aria-label="About 9D Studios"><img src="assets/9d-studios-logo-v2.png" alt="9D Studios logo"><div><h3>Built with care by 9D Studios.</h3><p>Independent software for people who like their setup to work a little smarter.</p></div><a class="button button-secondary" href="https://github.com/jethomas84" target="_blank" rel="noreferrer">Follow the build ↗</a></aside>
   </main>
 
-  <footer><div class="wrap"><span>© <span id="year"></span> 9D Studios</span><a class="tiny-link" href="#top">Back to top ↑</a></div></footer>
+  <footer><div class="wrap"><span>© <span id="year"></span> 9D Studios LLC</span><a class="tiny-link" href="#top">Back to top ↑</a></div></footer>
   <script>
     const navToggle = document.querySelector('.nav-toggle');
     const navLinks = document.querySelector('.nav-links');
